@@ -114,8 +114,8 @@
   <main style="">
 
     <section  class="d-flex justify-content-center w-100">
-      <div class="">
-        <table class="only-print table table-bordered"> 
+      <div class="overflow-x-scroll">
+        <table class="only-print table table-bordered table-responsive"> 
           <tbody>
             <tr>
               <td colspan="6" class="text-center"> Date : <script> document.write( new Date().toDateString()) </script> </td>
@@ -231,7 +231,7 @@
               <td colspan="4"></td>
               <td>Balance</td>
               <td id="currentBal"></td>
-              <td colspan="3"></td>
+              <td colspan="3" id="calcStatus">0</td>
             </tr>
           </tbody>
         </table>      
@@ -400,6 +400,17 @@
       document.getElementById('totalExp').textContent = expTotal();
       document.getElementById('currentBal').textContent = closingTotal() - expTotal();
 
+      // display calculation status
+      let calcStatusTd = document.getElementById('calcStatus');
+      let calcDiff = closingTotal() - openingTotal();
+      let diffMessage ='';
+      if(calcDiff > 0){
+        diffMessage = `Extra : ${calcDiff}`;
+      }else{
+        diffMessage = `Due : ${calcDiff}`;
+      }
+
+      calcStatusTd.textContent = diffMessage;
     };
 
   display();
