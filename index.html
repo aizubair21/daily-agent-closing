@@ -17,9 +17,6 @@
   <meta name="twitter:title" content="" />
   <meta name="twitter:description" content="" />
   <meta name="twitter:image" content="" />
-</head>
-<body>
-  <div id="fadein" class="position-fixed top-0 start-0 w-100 h-100 bg-white" style="animation: fadeinall 1s normal 0.3s both;"></div>
   <style>
     /* For best practice, move CSS below to an external CSS file. */
     @keyframes fadeinall {
@@ -36,32 +33,53 @@
       -webkit-transform: translateY(-100%);
       transform: translateY(-100%);
       z-index: -1; } }
-
+  
       td {
         white-space: nowrap;
         text-wrap: unset;
         text-wrap: no;
-	width:100%!important;
+        text-align: right;
+        line-height: normal;
+        padding: 4px!important;
       }
-
+  
       input {
         border: none!important;
-	width: 100px!important;
-	text-align:right;
+        width: 100px!important;
+        text-align:right;
       }
       input:focus {
         border: none;
         outline: none;
         shape-outside: none;
       }
+      
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+
+        .only-print{
+          display: block!important;
+        }
+      }
   </style>
-  <div id="loader-wrapper" class="bg-white position-fixed top-0 z-3 w-100 h-100 text-center">
+
+</head>
+<body>
+
+  <!-- fadein overlay  -->
+  <div id="fadein" class="no-print position-fixed top-0 start-0 w-100 h-100 bg-white" style="animation: fadeinall 1s normal 0.3s both;"></div>
+  
+  <!-- spinner  -->
+  <div id="loader-wrapper" class="no-print bg-white position-fixed top-0 z-3 w-100 h-100 text-center">
     <div class="spinner-border mt-5" role="status">
       <span class="visually-hidden">Loading...</span>
     </div>
   </div>
   
-  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <!-- top header  -->
+  <nav class="no-print navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
       <a class="navbar-brand" href="#"> Daily Closing</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
@@ -92,136 +110,136 @@
       </div>
     </div>
   </nav>
-  <main>
-    <section class="mb-6">
-      
+
+  <main style="">
+
+    <section  class="d-flex justify-content-center w-100">
+      <div class="">
+        <table class="only-print table table-bordered"> 
+          <tbody>
+            <tr>
+              <td colspan="6" class="text-center"> Date : <script> document.write( new Date().toDateString()) </script> </td>
+              <td colspan="3"> Deno</td>
+            </tr>
+            <tr>
+              <td rowspan="5" style="writing-mode: vertical-rl; width: 0px; text-align: center;"> Openong Balance</td>
+              <td style="min-width:100px;">A/C: 14043</td>
+              <td class="inputField" data-id="o14043">
+              </td>
+              <td rowspan="5" style="writing-mode: vertical-rl; text-align: center;">Expenditure</td>
+              <td></td>
+              <td ></td>
+              <td>1000</td>
+              <td class="inputField" data-id="di1000">
+              </td>
+              <td id="do1000"></td>
+            </tr>
+            <tr>
+              <td>A/C: 1004</td>
+              <td class="inputField" data-id="o1004"></td>
+              <td></td>
+              <td></td>
+              <td>500</td>
+              <td class="inputField" data-id="di500"></td>
+              <td id="do500"></td>
+            </tr>
+            <tr>
+              <td>Vault</td>
+              <td class="inputField" data-id="vaultOpen"></td>
+              <td></td>
+              <td></td>
+              <td>200</td>
+              <td class="inputField" data-id="di200"></td>
+              <td id="do200"></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>100</td>
+              <td class="inputField" data-id="di100"></td>
+              <td id="do100"></td>
+            </tr>
+            <tr>
+              <td>Total</td>
+              <td id="openingBal" class="text-right"></td>
+              <td>Total </td>
+              <td id="totalExp" class="text-right"></td>
+              <td>50</td>
+              <td class="inputField" data-id="di50"></td>
+              <td id="do50"></td>
+            </tr>
+            <tr>
+              <td rowspan="2" style="writing-mode: vertical-rl; text-align: center;">Credit</td>
+              <td colspan="2"></td>
+              <td rowspan="5" style="writing-mode: vertical-lr; text-align: center;" >Closing Balance</td>
+              <td style="min-width: 100px">A/C: 14043</td>
+              <td class="inputField" data-id="c14043"></td>
+              <td>20</td>
+              <td class="inputField" data-id="di20"></td>
+              <td id="do20"></td>
+            </tr>
+            <tr>
+              <td colspan="2"></td>
+              <td>A/C: 1004</td>
+              <td class="inputField" data-id="c1004"></td>
+              <td>10</td>
+              <td class="inputField" data-id="di10"></td>
+              <td id="do10"></td>
+            </tr>
+            <tr>
+              <td rowspan="2" style="writing-mode: vertical-rl; text-align: center;">Devit</td>
+              <td colspan="2"></td>
+              <td> Vault </td>
+              <td id="vaultClose"></td>
+              <td>5</td>
+              <td class="inputField" data-id="di5"></td>
+              <td id="do5"></td>
+            </tr>
+            <tr>
+              <td colspan="2"></td>
+              <td></td>
+              <td></td>
+              <td>2</td>
+              <td class="inputField" data-id="di2"></td>
+              <td id="do2"></td>
+            </tr>
+            <tr>
+              <td colspan="2">Remit Voucher</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>1</td>
+              <td class="inputField" data-id="di1"></td>
+              <td id="do1"></td>
+            </tr>
+            <tr>
+              <td colspan="4"></td>
+              <td>Total</td>
+              <td id="closingBal"></td>
+              <td colspan="2">Total</td>
+              <td id="denoTotal"></td>
+            </tr>
+            <tr>
+              <td colspan="4"></td>
+              <td>Voucher</td>
+              <td id="totalVoucher"></td>
+              <td colspan="3"></td>
+            </tr>
+            <tr>
+              <td colspan="4"></td>
+              <td>Balance</td>
+              <td id="currentBal"></td>
+              <td colspan="3"></td>
+            </tr>
+          </tbody>
+        </table>      
+      </div>
     </section>
-    <section class="overflow-scroll w-100">
-      <table class="table table-bordered form-control table-responsive"> 
-	      <tbody>
-          <tr>
-            <td colspan="6"> Date : </td>
-            <td colspan="3"> Deno</td>
-          </tr>
-          <tr>
-            <td rowspan="5" style="writing-mode: vertical-rl; width: 0px; text-align: center;"> Openong Balance</td>
-            <td style="min-width:100px;">A/C: 14043</td>
-            <td class="inputField" data-id="o14043">
-            </td>
-            <td rowspan="5" style="writing-mode: vertical-rl; text-align: center;">Expenditure</td>
-            <td></td>
-            <td ></td>
-            <td>1000</td>
-            <td class="inputField" data-id="di1000">
-            </td>
-            <td id="do1000"></td>
-          </tr>
-          <tr>
-            <td>A/C: 1004</td>
-            <td class="inputField" data-id="o1004"></td>
-            <td></td>
-            <td></td>
-            <td>500</td>
-            <td class="inputField" data-id="di500"></td>
-            <td id="do500"></td>
-          </tr>
-          <tr>
-            <td>Vault</td>
-            <td class="inputField" data-id="vaultOpen"></td>
-            <td></td>
-            <td></td>
-            <td>200</td>
-            <td class="inputField" data-id="di200"></td>
-            <td id="do200"></td>
-          </tr>
-          <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>100</td>
-            <td class="inputField" data-id="di100"></td>
-            <td id="do100"></td>
-          </tr>
-          <tr>
-            <td>Total</td>
-            <td id="openingBal"></td>
-            <td>Total </td>
-            <td id="totalExp"></td>
-            <td>50</td>
-            <td class="inputField" data-id="di50"></td>
-            <td id="do50"></td>
-          </tr>
-          <tr>
-            <td rowspan="2" style="writing-mode: vertical-rl; text-align: center;">Credit</td>
-            <td colspan="2"></td>
-            <td rowspan="5" style="writing-mode: vertical-lr; text-align: center;" >Closing Balance</td>
-            <td style="min-width: 100px">A/C: 14043</td>
-            <td class="inputField" data-id="c14043"></td>
-            <td>20</td>
-            <td class="inputField" dat-id="di20"></td>
-            <td id="do20"></td>
-          </tr>
-          <tr>
-            <td colspan="2"></td>
-            <td>A/C: 1004</td>
-            <td class="inputField" data-id="c1004"></td>
-            <td>10</td>
-            <td class="inputField" data-id="di10"></td>
-            <td id="do10"></td>
-          </tr>
-          <tr>
-            <td rowspan="2" style="writing-mode: vertical-rl; text-align: center;">Devit</td>
-            <td colspan="2"></td>
-            <td> Vault </td>
-            <td id="vaultClose"></td>
-            <td>5</td>
-            <td class="inputField" data-id="di5"></td>
-            <td id="do5"></td>
-          </tr>
-          <tr>
-            <td colspan="2"></td>
-            <td></td>
-            <td></td>
-            <td>2</td>
-            <td class="inputField" data-id="di2"></td>
-            <td id="do2"></td>
-          </tr>
-          <tr>
-            <td colspan="2">Remit Voucher</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>1</td>
-            <td class="inputField" data-id="di1"></td>
-            <td id="do1"></td>
-          </tr>
-          <tr>
-            <td colspan="4"></td>
-            <td>Total</td>
-            <td id="closingBal"></td>
-            <td colspan="2">Total</td>
-            <td id="denoTotal"></td>
-          </tr>
-          <tr>
-            <td colspan="4"></td>
-            <td>Voucher</td>
-            <td id="totalVoucher"></td>
-            <td colspan="3"></td>
-          </tr>
-          <tr>
-            <td colspan="4"></td>
-            <td>Current Bal</td>
-            <td id="currentBal"></td>
-            <td colspan="3"></td>
-          </tr>
-        </tbody>
-	    </table>      
-    </section>
-    <section id="test">
-    </section>
+
   </main>
-  <footer>
+  <footer class="no-print text-center w-100 py-2">
     <small>© <script>document.write(new Date().getFullYear())</script> ZUBAIR All Rights Reserved.</small>
   </footer>
 
@@ -239,29 +257,25 @@
 
     let state = {
       opening: [
-          { id: 1, name: 'o14043', amount: 0 },
-          { id: 2, name: 'o1004', amount: 0 },
-          { id: 3, name: 'vaultOpen', amount: 0 }
+        { id: 1, name: 'o14043', amount: 0 },
+        { id: 2, name: 'o1004', amount: 0 },
+        { id: 3, name: 'vaultOpen', amount: 0 }
 
-        ],
+      ],
 
       expenditures: [
         { id: 1, name: 'exp', description: 'Expense 1', amount: 0 },
       ],
+              
+      closing: [
+                                                          
+        { id: 1, name: 'c14043', amount: 0 },
 
+        { id: 2, name: 'c1004', amount: 0 },
+                                                    
+        { id: 3, name: 'VaultClose', amount: 0 }
 
-
-                            
-        closing: [
-                                                            
-          { id: 1, name: 'c14043', amount: 0 },
-
-          { id: 2, name: 'c1004', amount: 0 },
-                                                      
-          { id: 3, name: 'VaultClose', amount: 0 }
-
-                                                                      
-        ],
+      ],
                                                     
                                               
       denominations: [
@@ -286,16 +300,23 @@
 
         { name: 'di1', value: 1, quantity: 0, amount: 0 }
 
-      ]
+      ], 
+
+      voucher: [
+        { name: 'devit', quantity: 0},
+        { name: 'credit', quantify: 0},
+        { name: 'remit', quantity: 0}
+      ],
+      
     };
 
 
     function injectInput(name, value) {
 
       let target = Object.values(state)
-            .filter(Array.isArray)       
-            .flat()
-            .find(item => item.name === name);
+        .filter(Array.isArray)       
+        .flat()
+        .find(item => item.name === name);
 
                                     
       if (!target) {
@@ -322,36 +343,30 @@
       let targetName = element.dataset.id;
       let inp = document.createElement('input');
       inp.type = "number";
-      inp.classList.add("form-control");
+      inp.classList.add("input");
       inp.value = 0;
       inp.addEventListener('input', function(event){
 	      takeValue(targetName, event);
       })
 
       element.append(inp);
-      //displayInput();
-      //alert(targetName);
-
-     // document.getElementsByTagName('input')[i].addEventListeners('input', takeValue);
     }
     
     function takeValue (tname, e) {
 	    // get the input target name and change to state object
-	      let name = tname;
-	      let value = e.target.value;
-        //alert(e.target.value);
-        injectInput(name, value);
-        display();
-
+      let name = tname;
+      let value = e.target.value;
+      injectInput(name, value);
+      display();
     }
 
     function displayDenoAmount()
     {
       for( let i = 0; i < state.denominations.length; i++) {
         let ide = `do${state.denominations[i].value}`;
-        //alert(state.denominations[0].amount);
-        //alert(ide);
-	      document.getElementById(ide).textContent = state.denominations[i].amount;
+	      const targetTd = document.getElementById(ide);
+        targetTd.textContent = state.denominations[i].amount;
+        targetTd.style.minWidth = 80+"px";
       };
     }
 
@@ -370,18 +385,21 @@
 
     function expTotal() 
     {
-      return state.expenditure.reduce((total, item) => total += item.amount, 0);
+      return state.expenditures.reduce((total, item) => total += item.amount, 0);
     }
 
     function display () {
       // looping through denomination and display amount to target div
       displayDenoAmount();
+
       document.getElementById('openingBal').textContent = openingTotal();
       document.getElementById('closingBal').textContent = closingTotal();
       document.getElementById('denoTotal').textContent = denoTotal();
       document.getElementById('vaultClose').textContent = denoTotal();
+      document.getElementById('totalVoucher').textContent = expTotal();
+      document.getElementById('totalExp').textContent = expTotal();
+      document.getElementById('currentBal').textContent = closingTotal() - expTotal();
 
-      testDv.textContent = state;
     };
 
   display();
