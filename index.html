@@ -66,7 +66,7 @@
   </style>
 
 </head>
-<body>
+<body class="container" >
 
   <!-- fadein overlay  -->
   <div id="fadein" class="no-print position-fixed top-0 start-0 w-100 h-100 bg-white" style="animation: fadeinall 1s normal 0.3s both;"></div>
@@ -111,9 +111,9 @@
     </div>
   </nav>
 
-  <main>
-
-    <section  class="d-flex justify-content-center w-100">
+  <main class="d-lg-flex justify-content-between align-items-start">
+    
+    <section  class="">
       <div class="overflow-x-scroll">
         <table class="only-print table table-bordered table-responsive"> 
           <tbody>
@@ -124,14 +124,12 @@
             <tr>
               <td rowspan="5" style="writing-mode: vertical-rl; width: 0px; text-align: center;"> Openong Balance</td>
               <td style="min-width:100px;">A/C: 14043</td>
-              <td class="inputField" data-id="o14043">
-              </td>
+              <td class="inputField" data-id="o14043"></td>
               <td rowspan="5" style="writing-mode: vertical-rl; text-align: center;">Expenditure</td>
               <td></td>
               <td ></td>
               <td>1000</td>
-              <td class="inputField" data-id="di1000">
-              </td>
+              <td class="inputField" data-id="di1000"></td>
               <td id="do1000"></td>
             </tr>
             <tr>
@@ -236,8 +234,25 @@
           </tbody>
         </table>      
       </div>
+
+      <div class="p-1 shadow mt-3 rounded ">
+        <div class="border rounded d-flex justify-content-end px-3 py-2">
+          Print
+        </div>
+      </div>
     </section>
 
+    <section id="historyAsside" class="asside h-100">
+      <div class="card" style="min-width: 200px;">
+        <div class="card-header">Previous Report</div>
+        <div class="">
+          <ul class="list-group list-group-flush" id="historyDiv">
+            
+          </ul>
+        </div>
+      </div>
+    </section>
+    
   </main>
 
   <footer class="no-print text-center w-100 py-2">
@@ -254,10 +269,12 @@
 
     const storeName = 'agents';
     const today = new Date().toLocaleDateString();
-    const firstArray = [];
+    const firstArray = {};
+    let historyDate = today;
+    let historyIndex = 0;
 
     let inputsField = document.getElementsByClassName("inputField");
-    const testDv = document.getElementById('test');
+    const historyDiv = document.getElementById('historyDiv');
 
     let state = {
       date: '',
@@ -275,10 +292,7 @@
       closing: [
                                                           
         { id: 1, name: 'c14043', amount: 0 },
-
         { id: 2, name: 'c1004', amount: 0 },
-                                                    
-        { id: 3, name: 'VaultClose', amount: 0 }
 
       ],
                                                     
@@ -320,34 +334,27 @@
 
     const getStorage = (key) => JSON.parse(localStorage.getItem(key));
    
-    const setStorage = (key, value) => {
-      localStorage.setItem(key, JSON.stringify(value));
-    }
+    const setStorage = (key, value) => localStorage.setItem(key, JSON.stringify(value));
 
-    const initStore = (key) => setStorage(key, firstArray);
+    const initStore = (key) => setStorage(key, firstArray[historyDate] = state);
 
     const updateStorage = (key) => {
-      const currentStore = getStorage(storeName);
-      currentStore.length ?? initStore(storeName);
-
-      if(!currentStore.length){ 
-        currentStore.push(state);
-        setStorage(storeName, currentStore);
-      }
-      console.log(currentStore.length)
-
+      const currentStore = getStorage(storeName) ?? {};
+      currentStore[historyDate] = state;
+      setStorage(storeName, currentStore);
     }
-
 
     function initLocalStorage() {
       let cs = getStorage(storeName);
-      
+     
       // create a fresh store
-      cs ?? initStore(storeName);
+      cs && cs[historyDate] ? initState() : updateStorage(storeName);
     }
 
     function initState() {
-
+      state = getStorage(storeName)[historyDate];
+      displayState();
+      displayCalculation();
     }
 
     function injectInput(name, value) {
@@ -377,22 +384,10 @@
     
     function init () {
 
-      for(let i = 0; i < inputsField.length; i++) {
-        let element = inputsField[i]
-        let targetName = element.dataset.id;
-        let inp = document.createElement('input');
-        inp.type = "number";
-        inp.classList.add("input");
-        inp.value = 0;
-        inp.addEventListener('input', function(event){
-          listenInput(targetName, event);
-        })
-  
-        element.append(inp);
-      }
-      
+      injectInputFieldToTd();     
       initLocalStorage();
-      display();
+      displayHistory();
+     
     }
     
     function listenInput (tname, e) {
@@ -401,7 +396,8 @@
       let value = e.target.value;
       injectInput(name, value);
       updateStorage();
-      display();
+      displayCalculation();
+      
     }
 
     function displayDenoAmount()
@@ -422,7 +418,7 @@
 
     const expTotal = () => state.expenditures.reduce((total, item) => total += item.amount, 0);
 
-    function display () {
+    function displayCalculation() {
       // looping through denomination and display amount to target div
       displayDenoAmount();
 
@@ -447,9 +443,88 @@
       calcStatusTd.textContent = diffMessage;
     };
 
+    function injectInputFieldToTd() {
+      for(let i = 0; i < inputsField.length; i++) {
+        let element = inputsField[i]
+        let targetName = element.dataset.id;
+        let inp = document.createElement('input');
+        
+        inp.type = "number";
+        inp.classList.add("input");
+        inp.id = targetName;
+        inp.value = 0;
+
+        inp.addEventListener('input', function(event){
+          listenInput(targetName, event);
+        })
+        element.append(inp);
+      }
+    }
+    
+    function displayState(){
+      let flatState = Object.values(state)
+        .filter(Array.isArray)       
+        .flat();
+
+      flatState.forEach( state => {
+        let amountOrQty = 'amount' in state ? 'amount' : 'quantity';
+        let input = document.getElementById(state.name);
+        // console.log(state[amountOrQty]);
+
+        if(input && input.type == 'number'){
+          input.value = state[amountOrQty];
+        }
+      })
+    }
+    
+    function displayHistory() {
+      const previousActivities = getStorage(storeName);
+
+      if(!previousActivities){
+          historyDiv.innerHTML = ` 
+          <li class="list-group-item bg-info text-white d-flex justify-content-between">
+            <div><span class="">No Activities</span> </div>
+          </li>`;
+      }else{
+        historyIndex = Object.entries(previousActivities).length-1;
+        Object.entries(previousActivities).forEach( (activity, index) => {
+          // console.log(activity)
+          let liDiv = document.createElement('li');
+          liDiv.classList.add('list-group-item','d-flex', 'justify-content-between', 'historyItem');
+          liDiv.addEventListener('click', function(event) { selectedHistory(activity[0], index)});
+          liDiv.innerHTML =
+          `
+            <div> ${index + 1} <span class="px-2"> ${activity[0]} </span> </div>
+            <span class="historySpinner d-none spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+          `;
+          historyDiv.append(liDiv);
+        })
+        activeHistorySpinner();
+      };
+    }
+
+    const activeHistorySpinner = () => {
+      let spinner = document.querySelectorAll('.historySpinner');
+      let hitem = document.getElementsByClassName('historyItem');
+     
+      spinner.forEach( (el, i) => {
+        el.classList.add('d-none');
+        hitem[i].classList.remove('active')
+      })
+
+      hitem[historyIndex].classList.add('active')
+      spinner[historyIndex].classList.remove('d-none');
+    }
+
+    function selectedHistory(e, index) {
+      historyDate = e;
+      historyIndex = index;
+      initState();
+      activeHistorySpinner();
+    };
+    
     init();
-
-
+    
   }
   </script>
 
