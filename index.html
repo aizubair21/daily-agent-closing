@@ -111,14 +111,14 @@
     </div>
   </nav>
 
-  <main style="">
+  <main>
 
     <section  class="d-flex justify-content-center w-100">
       <div class="overflow-x-scroll">
         <table class="only-print table table-bordered table-responsive"> 
           <tbody>
             <tr>
-              <td colspan="6" class="text-center"> Date : <script> document.write( new Date().toDateString()) </script> </td>
+              <td colspan="6" class="text-center"> Date : <script> document.write( new Date().toLocaleDateString()) </script> </td>
               <td colspan="3"> Deno</td>
             </tr>
             <tr>
@@ -239,6 +239,7 @@
     </section>
 
   </main>
+
   <footer class="no-print text-center w-100 py-2">
     <small>© <script>document.write(new Date().getFullYear())</script> ZUBAIR All Rights Reserved.</small>
   </footer>
@@ -251,11 +252,15 @@
     },1000);
     document.getElementById("loader-wrapper").remove();
 
+    const storeName = 'agents';
+    const today = new Date().toLocaleDateString();
+    const firstArray = [];
 
     let inputsField = document.getElementsByClassName("inputField");
     const testDv = document.getElementById('test');
 
     let state = {
+      date: '',
       opening: [
         { id: 1, name: 'o14043', amount: 0 },
         { id: 2, name: 'o1004', amount: 0 },
@@ -310,6 +315,40 @@
       
     };
 
+    // set today at the state date
+    state.date = today;
+
+    const getStorage = (key) => JSON.parse(localStorage.getItem(key));
+   
+    const setStorage = (key, value) => {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    const initStore = (key) => setStorage(key, firstArray);
+
+    const updateStorage = (key) => {
+      const currentStore = getStorage(storeName);
+      currentStore.length ?? initStore(storeName);
+
+      if(!currentStore.length){ 
+        currentStore.push(state);
+        setStorage(storeName, currentStore);
+      }
+      console.log(currentStore.length)
+
+    }
+
+
+    function initLocalStorage() {
+      let cs = getStorage(storeName);
+      
+      // create a fresh store
+      cs ?? initStore(storeName);
+    }
+
+    function initState() {
+
+    }
 
     function injectInput(name, value) {
 
@@ -336,27 +375,32 @@
       //alert(state.opening[0].amount);
     }
     
+    function init () {
 
-
-    for(let i = 0; i < inputsField.length; i++) {
-      let element = inputsField[i]
-      let targetName = element.dataset.id;
-      let inp = document.createElement('input');
-      inp.type = "number";
-      inp.classList.add("input");
-      inp.value = 0;
-      inp.addEventListener('input', function(event){
-	      takeValue(targetName, event);
-      })
-
-      element.append(inp);
+      for(let i = 0; i < inputsField.length; i++) {
+        let element = inputsField[i]
+        let targetName = element.dataset.id;
+        let inp = document.createElement('input');
+        inp.type = "number";
+        inp.classList.add("input");
+        inp.value = 0;
+        inp.addEventListener('input', function(event){
+          listenInput(targetName, event);
+        })
+  
+        element.append(inp);
+      }
+      
+      initLocalStorage();
+      display();
     }
     
-    function takeValue (tname, e) {
+    function listenInput (tname, e) {
 	    // get the input target name and change to state object
       let name = tname;
       let value = e.target.value;
       injectInput(name, value);
+      updateStorage();
       display();
     }
 
@@ -370,23 +414,13 @@
       };
     }
 
-    function openingTotal () {
-      return state.opening.reduce((total, item) => total += item.amount, 0);
-    }
+    const openingTotal = () => state.opening.reduce((total, item) => total += item.amount, 0);
+  
+    const denoTotal = () => state.denominations.reduce((total, item) => total += item.amount, 0);
 
-    function denoTotal() {
-     return state.denominations.reduce((total, item) => total += item.amount, 0);
-    }
+    const closingTotal = () => state.closing.reduce((total, item) => total += item.amount, 0) + denoTotal();
 
-    function closingTotal()
-    {
-      return state.closing.reduce((total, item) => total += item.amount, 0) + denoTotal();
-    }
-
-    function expTotal() 
-    {
-      return state.expenditures.reduce((total, item) => total += item.amount, 0);
-    }
+    const expTotal = () => state.expenditures.reduce((total, item) => total += item.amount, 0);
 
     function display () {
       // looping through denomination and display amount to target div
@@ -413,7 +447,9 @@
       calcStatusTd.textContent = diffMessage;
     };
 
-  display();
+    init();
+
+
   }
   </script>
 
